@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spice Route Restaurant — Rawalpindi | BBQ, Karahi & Biryani</title>
+<meta name="description" content="Spice Route Restaurant Rawalpindi — smoky BBQ, desi ghee karahi, dum biryani and fast food. Order on WhatsApp.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#120b08;--bg2:#1b110c;--card:#241610;--card2:#2d1b12;
+  --gold:#e8a33d;--gold2:#f5c15c;--red:#c0392b;--cream:#f7ead9;--muted:#cbb59c;
+  --line:rgba(232,163,61,.22);--green:#25d366;--radius:18px;
+}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--cream);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;font-weight:700}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:var(--gold);font-family:Arial,sans-serif;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:999px;font-family:Arial,sans-serif;font-weight:700;font-size:.95rem;transition:.25s;border:1px solid transparent;cursor:pointer}
+.btn-wa{background:var(--green);color:#062b16}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(37,211,102,.28)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#c97a1e);color:#241203}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(232,163,61,.3)}
+.btn-ghost{border-color:var(--line);color:var(--cream);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--gold)}
+/* NAV */
+header{position:sticky;top:0;z-index:50;background:rgba(18,11,8,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:11px;font-size:1.25rem}
+.logo-badge{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--red),var(--gold));display:grid;place-items:center;font-size:1.35rem;flex:none}
+.logo small{display:block;font-size:.62rem;letter-spacing:.3em;color:var(--gold);font-family:Arial,sans-serif}
+nav.links{display:flex;gap:26px;font-family:Arial,sans-serif;font-size:.92rem;color:var(--muted)}
+nav.links a:hover{color:var(--gold2)}
+.nav-cta{padding:10px 20px;font-size:.88rem}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--cream);width:44px;height:44px;border-radius:10px;font-size:1.25rem;cursor:pointer}
+/* HERO */
+.hero{position:relative;padding:88px 0 76px;background:
+ radial-gradient(700px 380px at 85% -10%,rgba(192,57,43,.45),transparent 60%),
+ radial-gradient(800px 420px at 5% 110%,rgba(232,163,61,.28),transparent 60%),
+ linear-gradient(160deg,#1e0f09,#120b08 65%)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(232,163,61,.08);padding:7px 15px;border-radius:999px;font-family:Arial,sans-serif;font-size:.8rem;color:var(--gold2)}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);margin:20px 0 16px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p.lead{color:var(--muted);font-size:1.08rem;max-width:540px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 36px}
+.stats{display:flex;flex-wrap:wrap;gap:34px}
+.stats b{font-size:1.5rem;color:var(--gold2);display:block}
+.stats span{font-family:Arial,sans-serif;font-size:.78rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.hero-card{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.hero-plate{height:210px;border-radius:18px;display:grid;place-items:center;font-size:6rem;background:radial-gradient(circle at 50% 45%,#f5c15c33,transparent 62%),linear-gradient(140deg,#3a1c0e,#221108);border:1px solid var(--line)}
+.hero-card h3{margin:20px 0 6px;font-size:1.3rem}
+.hero-card p{color:var(--muted);font-size:.95rem}
+.hero-card .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:12px;flex-wrap:wrap}
+.price{font-size:1.45rem;color:var(--gold2);font-weight:700}
+.price s{font-size:.95rem;color:var(--muted);margin-right:7px}
+/* SECTIONS */
+section{padding:78px 0}
+.sec-head{max-width:640px;margin:0 auto 44px;text-align:center}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:12px 0 10px}
+.sec-head p{color:var(--muted)}
+/* MENU */
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:36px}
+.tab{font-family:Arial,sans-serif;font-weight:700;font-size:.88rem;padding:11px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.2s}
+.tab.active,.tab:hover{background:linear-gradient(135deg,var(--gold),#c97a1e);color:#241203;border-color:transparent}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dish{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:.25s}
+.dish:hover{transform:translateY(-4px);border-color:rgba(232,163,61,.5)}
+.dish .icon{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:1.8rem;background:rgba(232,163,61,.1);border:1px solid var(--line);margin-bottom:16px}
+.dish h3{font-size:1.14rem;margin-bottom:6px}
+.dish p{color:var(--muted);font-size:.9rem;min-height:44px}
+.dish .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.tag{font-family:Arial,sans-serif;font-size:.66rem;font-weight:700;letter-spacing:.12em;color:#241203;background:var(--gold2);padding:4px 10px;border-radius:999px}
+.order-link{font-family:Arial,sans-serif;font-size:.85rem;font-weight:700;color:var(--green)}
+.menu-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:30px}
+/* ABOUT */
+.about{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-visual{height:380px;border-radius:26px;display:grid;place-items:center;font-size:7.5rem;background:radial-gradient(circle at 50% 40%,rgba(232,163,61,.32),transparent 60%),linear-gradient(150deg,#341a0d,#1b110c);border:1px solid var(--line)}
+.about h2{font-size:clamp(1.9rem,4vw,2.5rem);margin:12px 0 14px}
+.about p{color:var(--muted);margin-bottom:14px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.feat{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(255,255,255,.02)}
+.feat b{display:block;margin-bottom:3px}
+.feat span{color:var(--muted);font-size:.87rem;font-family:Arial,sans-serif}
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{height:190px;border-radius:18px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:3.2rem;transition:.25s}
+.tile:hover{transform:scale(1.025)}
+.tile span{font-family:Arial,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cream)}
+.t1{background:linear-gradient(150deg,#4a1f0d,#241009)}.t2{background:linear-gradient(150deg,#5a2a0e,#2a1408)}
+.t3{background:linear-gradient(150deg,#3d1a10,#1e0d07)}.t4{background:linear-gradient(150deg,#54300f,#281507)}
+.t5{background:linear-gradient(150deg,#46220f,#221007)}.t6{background:linear-gradient(150deg,#5c2410,#2b1108)}
+.t7{background:linear-gradient(150deg,#3a200c,#1c1006)}.t8{background:linear-gradient(150deg,#4e2c11,#251407)}
+/* TESTIMONIALS */
+.reviews{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.stars{color:var(--gold);letter-spacing:3px;margin-bottom:12px}
+.review p{color:var(--muted);font-style:italic}
+.review .who{margin-top:18px;font-family:Arial,sans-serif}
+.review .who b{display:block;font-size:.95rem}
+.review .who span{color:var(--muted);font-size:.82rem}
+/* VISIT */
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.info-card{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.info-card h3{margin-bottom:18px;font-size:1.25rem}
+.info-row{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed rgba(232,163,61,.18);font-family:Arial,sans-serif;font-size:.94rem}
+.info-row:last-child{border-bottom:none}
+.info-row .ic{font-size:1.15rem}
+.info-row span{color:var(--muted)}
+.hours-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed rgba(232,163,61,.18);font-family:Arial,sans-serif;font-size:.94rem}
+.hours-row:last-child{border-bottom:none}
+.hours-row span{color:var(--muted)}
+.open-now{color:var(--green);font-weight:700}
+/* CTA + FOOTER */
+.cta{border-radius:28px;padding:52px 30px;text-align:center;background:radial-gradient(600px 300px at 50% -20%,rgba(232,163,61,.35),transparent 65%),linear-gradient(150deg,#33190c,#1c0f08);border:1px solid var(--line)}
+.cta h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:12px}
+.cta p{color:var(--muted);max-width:520px;margin:0 auto 28px}
+footer{border-top:1px solid var(--line);padding:44px 0 30px;background:#0d0705}
+.foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:28px;margin-bottom:30px}
+footer p,footer a{color:var(--muted);font-family:Arial,sans-serif;font-size:.9rem}
+.foot-links{display:flex;flex-direction:column;gap:9px}
+.foot-links b{color:var(--cream);font-family:Georgia,serif;margin-bottom:3px}
+.copy{text-align:center;border-top:1px solid rgba(232,163,61,.14);padding-top:22px;font-family:Arial,sans-serif;font-size:.83rem;color:var(--muted)}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:1.7rem;box-shadow:0 14px 32px rgba(0,0,0,.5);transition:.25s}
+.wa-float:hover{transform:scale(1.08)}
+@media(max-width:900px){
+  .hero-grid,.about-grid,.visit-grid{grid-template-columns:1fr}
+  .menu-grid,.review-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  nav.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#180d08;border-bottom:1px solid var(--line);padding:10px 20px 18px}
+  nav.links.open{display:flex}
+  nav.links a{padding:11px 0;border-bottom:1px dashed rgba(232,163,61,.15)}
+  .burger{display:grid;place-items:center}
+  .nav-cta{display:none}
+  section{padding:56px 0}.hero{padding:56px 0}
+}
+@media(max-width:560px){
+  .menu-grid,.review-grid,.feats{grid-template-columns:1fr}
+  .hero-actions .btn{width:100%;justify-content:center}
+  .stats{gap:22px}
+  .dish p{min-height:0}
+  .tile{height:150px;font-size:2.5rem}
+  .about-visual{height:260px;font-size:5.5rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="logo-badge">🌶️</span><span>Spice Route<small>RESTAURANT · RAWALPINDI</small></span></a>
+    <nav class="links" id="navLinks">
+      <a href="#menu">Menu</a><a href="#about">About</a><a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a><a href="#visit">Visit Us</a>
+    </nav>
+    <a class="btn btn-wa nav-cta" href="https://wa.me/923000000000?text=Assalamualaikum!%20I%20want%20to%20order." target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge">🔥 Now serving in Rawalpindi · Dine-in &amp; Takeaway</span>
+      <h1>Smoky BBQ. Desi Karahi. <em>Real Spice.</em></h1>
+      <p class="lead">From charcoal-kissed tikka to slow-cooked karahi and dum biryani — Spice Route brings the flavours of old Rawalpindi to your table, fresh from the tandoor every single day.</p>
+      <div class="hero-actions">
+        <a class="btn btn-wa" href="https://wa.me/923000000000?text=Assalamualaikum!%20I%20want%20to%20order." target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+        <a class="btn btn-ghost" href="#menu">View Menu ↓</a>
+      </div>
+      <div class="stats">
+        <div><b>15+</b><span>Years of taste</span></div>
+        <div><b>60+</b><span>Dishes</span></div>
+        <div><b>4.9★</b><span>Customer rating</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-plate">🍗</div>
+      <h3>Chef's Special — Chicken Karahi</h3>
+      <p>Cooked in desi ghee with fresh tomatoes, green chillies and ginger. Served sizzling with hot naan.</p>
+      <div class="row">
+        <span class="price"><s>Rs. 1,800</s>Rs. 1,499</span>
+        <a class="btn btn-gold" href="https://wa.me/923000000000?text=I%20want%20Chicken%20Karahi%20(Full)" target="_blank" rel="noopener">Order Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Our Menu</div>
+      <h2>Taste the Route</h2>
+      <p>Honest prices, generous portions. Tap a category — every dish can be ordered straight on WhatsApp.</p>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all">All</button>
+      <button class="tab" data-cat="bbq">🔥 BBQ</button>
+      <button class="tab" data-cat="karahi">🍳 Karahi</button>
+      <button class="tab" data-cat="biryani">🍚 Biryani &amp; Rice</button>
+      <button class="tab" data-cat="fastfood">🍔 Fast Food</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+    <p class="menu-note">Prices include GST. Family deals &amp; catering available — ask on WhatsApp for today's special.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual">👨‍🍳</div>
+    <div>
+      <div class="eyebrow">Our Story</div>
+      <h2>A family kitchen since 2010</h2>
+      <p>Spice Route started as a small family dhaba on Peshawar Road with one tandoor and a simple promise: cook like home, serve like family. Fifteen years on, that promise still decides every recipe.</p>
+      <p>Our spices are ground in-house, our karahi is made to order — never reheated — and our BBQ marinates overnight so every bite carries the smoke.</p>
+      <div class="feats">
+        <div class="feat"><b>🌿 Fresh Daily</b><span>Meat &amp; vegetables sourced every morning</span></div>
+        <div class="feat"><b>🔥 Live Tandoor</b><span>Naan &amp; roti baked to order</span></div>
+        <div class="feat"><b>👨‍👩‍👧 Family Hall</b><span>Separate family seating, 80+ guests</span></div>
+        <div class="feat"><b>🛵 Fast Delivery</b><span>Hot &amp; fresh within 45 minutes nearby</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Gallery</div>
+      <h2>From Our Kitchen</h2>
+      <p>A glimpse of the fire, the smoke and the plates that leave our pass every night.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="tile t1">🍗<span>Chicken Tikka</span></div>
+      <div class="tile t2">🍳<span>Desi Karahi</span></div>
+      <div class="tile t3">🍚<span>Dum Biryani</span></div>
+      <div class="tile t4">🍖<span>Seekh Kebab</span></div>
+      <div class="tile t5">🫓<span>Garlic Naan</span></div>
+      <div class="tile t6">🍔<span>Zinger Burger</span></div>
+      <div class="tile t7">🥩<span>Mutton Chops</span></div>
+      <div class="tile t8">🍮<span>Kheer &amp; Kulfa</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Reviews</div>
+      <h2>Guests Who Keep Coming Back</h2>
+    </div>
+    <div class="review-grid">
+      <div class="review"><div class="stars">★★★★★</div>
+        <p>"The chicken karahi tastes exactly like home — desi ghee, fresh ginger, no shortcuts. Our family's Friday spot now."</p>
+        <div class="who"><b>Ahmed Raza</b><span>Regular guest · Satellite Town</span></div></div>
+      <div class="review"><div class="stars">★★★★★</div>
+        <p>"Ordered BBQ platter on WhatsApp, it arrived hot in 35 minutes. Seekh kebab were juicy and properly smoky."</p>
+        <div class="who"><b>Fatima Noor</b><span>Home delivery · Bahria Town</span></div></div>
+      <div class="review"><div class="stars">★★★★★</div>
+        <p>"Booked the family hall for 40 people. Staff managed everything, biryani was superb and the bill was very fair."</p>
+        <div class="who"><b>Haji Muhammad Iqbal</b><span>Family dinner · Peshawar Road</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Visit Us</div>
+      <h2>Find Us &amp; Opening Hours</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="info-card">
+        <h3>📍 Location &amp; Contact</h3>
+        <div class="info-row"><span class="ic">📍</span><div><b>Main Peshawar Road</b><br><span>Near Maryam Memorial Hospital, Rawalpindi</span></div></div>
+        <div class="info-row"><span class="ic">💬</span><div><b>+92 300 0000000</b><br><span>WhatsApp orders &amp; reservations</span></div></div>
+        <div class="info-row"><span class="ic">📧</span><div><b>hello@spiceroute.example</b><br><span>Catering &amp; events enquiries</span></div></div>
+        <div class="info-row"><span class="ic">🅿️</span><div><b>Free parking</b><br><span>Family hall &amp; outdoor seating</span></div></div>
+      </div>
+      <div class="info-card">
+        <h3>🕐 Opening Hours <span class="open-now" id="openNow"></span></h3>
+        <div class="hours-row"><b>Monday – Thursday</b><span>12:00 PM – 12:00 AM</span></div>
+        <div class="hours-row"><b>Friday</b><span>2:00 PM – 1:00 AM</span></div>
+        <div class="hours-row"><b>Saturday</b><span>12:00 PM – 1:00 AM</span></div>
+        <div class="hours-row"><b>Sunday</b><span>12:00 PM – 12:00 AM</span></div>
+        <div class="hours-row"><b>Delivery</b><span>12:00 PM – 11:30 PM daily</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <div class="eyebrow">Hungry?</div>
+      <h2>Your table — or your doorstep — is waiting</h2>
+      <p>Message us your order on WhatsApp and we'll confirm in minutes. Hot, fresh and exactly how you like it.</p>
+      <a class="btn btn-wa" href="https://wa.me/923000000000?text=Assalamualaikum!%20I%20want%20to%20order." target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div style="max-width:320px">
+        <a class="logo" href="#"><span class="logo-badge">🌶️</span><span>Spice Route<small>RESTAURANT · RAWALPINDI</small></span></a>
+        <p style="margin-top:14px">Smoky BBQ, desi karahi and dum biryani — cooked fresh daily on Peshawar Road, Rawalpindi.</p>
+      </div>
+      <div class="foot-links"><b>Explore</b>
+        <a href="#menu">Menu</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#visit">Visit Us</a>
+      </div>
+      <div class="foot-links"><b>Order</b>
+        <a href="https://wa.me/923000000000" target="_blank" rel="noopener">WhatsApp Order</a>
+        <a href="#menu">Family Deals</a><a href="#visit">Reservations</a><a href="#visit">Catering</a>
+      </div>
+      <div class="foot-links"><b>Contact</b>
+        <p>Main Peshawar Road, Rawalpindi</p><p>+92 300 0000000</p><p>hello@spiceroute.example</p>
+      </div>
+    </div>
+    <div class="copy">© <span id="year"></span> Spice Route Restaurant, Rawalpindi. Demo website — prices &amp; number are placeholders.</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/923000000000?text=Assalamualaikum!%20I%20want%20to%20order." target="_blank" rel="noopener" aria-label="Order on WhatsApp">💬</a>
+
+<script>
+const WA = "923000000000"; // placeholder — replace with restaurant's real WhatsApp number
+const MENU = [
+  // BBQ
+  {cat:"bbq",icon:"🍗",name:"Chicken Tikka (Leg)",desc:"Charcoal-grilled, overnight marinade, served with raita & salad.",price:420,tag:"POPULAR"},
+  {cat:"bbq",icon:"🍖",name:"Chicken Seekh Kebab (4 pc)",desc:"Hand-minced chicken, green chillies & fresh coriander.",price:550},
+  {cat:"bbq",icon:"🥩",name:"Mutton Chops (4 pc)",desc:"Slow-smoked chops with black pepper and lemon.",price:1150,tag:"CHEF'S PICK"},
+  {cat:"bbq",icon:"🍢",name:"Malai Boti (8 pc)",desc:"Creamy, melt-in-mouth chicken boti from the live grill.",price:750},
+  {cat:"bbq",icon:"🔥",name:"BBQ Family Platter",desc:"Tikka, kebab, malai boti & wings with naan — serves 4–5.",price:2899,tag:"FAMILY"},
+  {cat:"bbq",icon:"🍗",name:"Chicken Wings (8 pc)",desc:"Spicy peri-style wings, grilled not fried.",price:480},
+  // Karahi
+  {cat:"karahi",icon:"🍳",name:"Chicken Karahi (Full)",desc:"Desi ghee, tomatoes, green chillies & ginger. Serves 3–4.",price:1499,tag:"POPULAR"},
+  {cat:"karahi",icon:"🍳",name:"Chicken Karahi (Half)",desc:"Same signature taste, perfect for two.",price:850},
+  {cat:"karahi",icon:"🥘",name:"Mutton Karahi (Full)",desc:"Tender mutton slow-cooked in its own juices.",price:2699,tag:"CHEF'S PICK"},
+  {cat:"karahi",icon:"🌶️",name:"Chicken White Karahi",desc:"Cream, white pepper & green chillies — mild and rich.",price:1599},
+  {cat:"karahi",icon:"🍲",name:"Daal Fry + Naan",desc:"Ghee-tarka daal with two hot naan. Comfort in a bowl.",price:380},
+  {cat:"karahi",icon:"🫓",name:"Garlic Naan",desc:"Tandoor-fresh, brushed with garlic butter.",price:120},
+  // Biryani & Rice
+  {cat:"biryani",icon:"🍚",name:"Chicken Biryani",desc:"Sindhi-style dum biryani with raita & salad.",price:380,tag:"POPULAR"},
+  {cat:"biryani",icon:"🍚",name:"Mutton Biryani",desc:"Layered basmati with tender mutton pieces.",price:620},
+  {cat:"biryani",icon:"🍛",name:"Chicken Pulao",desc:"Yakhni pulao, mild spices, served with raita.",price:350},
+  {cat:"biryani",icon:"🍚",name:"Family Biryani Deg (Small)",desc:"Serves 6–8. Perfect for dawat at home.",price:2499,tag:"FAMILY"},
+  {cat:"biryani",icon:"🥗",name:"Chicken Fried Rice",desc:"Wok-tossed rice with chicken & vegetables.",price:520},
+  {cat:"biryani",icon:"🍮",name:"Kheer / Kulfa",desc:"Traditional sweet finish to your meal.",price:220},
+  // Fast Food
+  {cat:"fastfood",icon:"🍔",name:"Zinger Burger",desc:"Crispy thigh fillet, cheese & signature sauce with fries.",price:550,tag:"POPULAR"},
+  {cat:"fastfood",icon:"🍔",name:"Beef Smash Burger",desc:"Double smashed patty, cheddar & house sauce with fries.",price:750},
+  {cat:"fastfood",icon:"🌯",name:"Chicken Shawarma",desc:"Garlic sauce, pickles & fries wrapped in saj bread.",price:320},
+  {cat:"fastfood",icon:"🍕",name:"Chicken Tikka Pizza (Medium)",desc:"Desi tikka chunks, mozzarella & onions on hand-tossed base.",price:1299},
+  {cat:"fastfood",icon:"🍟",name:"Loaded Fries",desc:"Cheese sauce, chicken chunks & jalapeños.",price:480},
+  {cat:"fastfood",icon:"🥤",name:"Mint Margarita / Cold Drink",desc:"Fresh mint cooler or chilled soft drink (345ml).",price:180},
+];
+const grid = document.getElementById('menuGrid');
+function render(cat){
+  grid.innerHTML = MENU.filter(d => cat==='all' || d.cat===cat).map(d => `
+    <article class="dish">
+      <div class="icon">${d.icon}</div>
+      <h3>${d.name}</h3><p>${d.desc}</p>
+      <div class="row">
+        <span class="price" style="font-size:1.2rem">Rs. ${d.price.toLocaleString('en-PK')}</span>
+        ${d.tag ? `<span class="tag">${d.tag}</span>` : ''}
+      </div>
+      <div style="margin-top:12px"><a class="order-link" target="_blank" rel="noopener"
+        href="https://wa.me/${WA}?text=${encodeURIComponent('I want to order: ' + d.name + ' (Rs. ' + d.price + ')')}">Order this →</a></div>
+    </article>`).join('');
+}
+render('all');
+document.getElementById('tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab'); if(!btn) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active'); render(btn.dataset.cat);
+});
+const burger = document.getElementById('burger'), links = document.getElementById('navLinks');
+burger.addEventListener('click', () => links.classList.toggle('open'));
+links.addEventListener('click', () => links.classList.remove('open'));
+document.getElementById('year').textContent = new Date().getFullYear();
+// Open-now indicator (approx: 12pm–12am, Fri from 2pm)
+(function(){
+  const now = new Date(), h = now.getHours(), day = now.getDay();
+  const open = (day === 5) ? (h >= 14 || h < 1) : (h >= 12 || h < 0);
+  document.getElementById('openNow').textContent = open ? '· Open now' : '· Opens 12 PM';
+})();
+</script>
+</body>
+</html>
