@@ -63,9 +63,12 @@ section{padding:78px 0}
 .sec-head h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:12px 0 10px}
 .sec-head p{color:var(--muted)}
 /* MENU */
-.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:36px}
-.tab{font-family:Arial,sans-serif;font-weight:700;font-size:.88rem;padding:11px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.2s}
-.tab.active,.tab:hover{background:linear-gradient(135deg,var(--gold),#c97a1e);color:#241203;border-color:transparent}
+.tabs{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:36px}
+.tab-pill{position:absolute;top:0;left:0;border-radius:999px;background:linear-gradient(135deg,var(--gold),#c97a1e);transition:all .45s cubic-bezier(.65,0,.35,1);pointer-events:none}
+.tab{position:relative;z-index:1;font-family:Arial,sans-serif;font-weight:700;font-size:.88rem;padding:11px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:color .3s,border-color .3s}
+.tab.active{color:#241203;border-color:transparent}
+.tab:hover{color:var(--gold2)}
+.tab.active:hover{color:#241203}
 .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .dish{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:.25s}
 .dish:hover{transform:translateY(-4px);border-color:rgba(232,163,61,.5)}
@@ -383,10 +386,24 @@ function render(cat){
     </article>`).join('');
 }
 render('all');
-document.getElementById('tabs').addEventListener('click', e => {
+// Tab Pill Glide: sliding pill behind the active category tab
+const tabsBox = document.getElementById('tabs');
+const pill = document.createElement('div'); pill.className = 'tab-pill';
+tabsBox.prepend(pill);
+function movePill(){
+  const active = tabsBox.querySelector('.tab.active'); if(!active) return;
+  pill.style.left = active.offsetLeft + 'px';
+  pill.style.top = active.offsetTop + 'px';
+  pill.style.width = active.offsetWidth + 'px';
+  pill.style.height = active.offsetHeight + 'px';
+}
+movePill();
+window.addEventListener('resize', movePill);
+window.addEventListener('load', movePill);
+tabsBox.addEventListener('click', e => {
   const btn = e.target.closest('.tab'); if(!btn) return;
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active'); render(btn.dataset.cat);
+  btn.classList.add('active'); movePill(); render(btn.dataset.cat);
 });
 const burger = document.getElementById('burger'), links = document.getElementById('navLinks');
 burger.addEventListener('click', () => links.classList.toggle('open'));
